@@ -3,7 +3,7 @@
   "publisher": "local",
   "displayName": "Grid Area Highlighter",
   "description": "Visualizes CSS Grid Areas with unique highlights.",
-  "version": "0.0.10",
+  "version": "0.1.0",
   "engines": {
     "vscode": "^1.80.0"
   },
@@ -20,13 +20,22 @@
       "properties": {
         "gridHighlighter.backgroundOpacity": {
             "type": "number",
-            "default": 0.2,
+            "default": 1,
             "description": "Opacity of the background highlight."
         },
         "gridHighlighter.textOpacity": {
             "type": "number",
             "default": 1,
             "description": "Opacity of the text color within highlighted areas."
+        },
+        "gridHighlighter.highlightMode": {
+            "type": "string",
+            "enum": [
+                "background",
+                "outline"
+            ],
+            "default": "background",
+            "description": "Choose between filling the area with background color or just showing an outline."
         }
       }
     }

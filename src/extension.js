@@ -51,8 +51,10 @@ function activate(context) {
     }
 
     function getDecorationType(colorIndex, isGap, mask) {
+        const config = vscode.workspace.getConfiguration('gridHighlighter');
+        const highlightMode = config.get('highlightMode', 'background');
         const color = COLORS[colorIndex];
-        const key = `${colorIndex}-${isGap}-${mask}`;
+        const key = `${colorIndex}-${isGap}-${mask}-${highlightMode}`;
         
         if (decorationCache.has(key)) {
             return decorationCache.get(key);
@@ -72,19 +74,28 @@ function activate(context) {
         const borderRadius = isGap ? '0' : `${tl} ${tr} ${br} ${bl}`;
         
         // Read opacity settings from configuration
-        const config = vscode.workspace.getConfiguration('gridHighlighter');
         const bgAlpha = config.get('backgroundOpacity', 0.2);
         const textAlpha = config.get('textOpacity', 1);
-        const rgbaColor = hexToRgba(color, bgAlpha);
+
+        let backgroundColor;
+        let borderColor;
+
+        if (highlightMode === 'outline') {
+            backgroundColor = 'transparent';
+            borderColor = color; // Use full color for outline
+        } else {
+            backgroundColor = hexToRgba(color, bgAlpha);
+            borderColor = backgroundColor; // Border matches background in background mode
+        }
         
-        const borderStyle = '1px solid ' + rgbaColor;
+        const borderStyle = '1px solid ' + borderColor;
         const borderTop = !sameUp ? borderStyle : 'none';
         const borderRight = !sameRight ? borderStyle : 'none';
         const borderBottom = !sameDown ? borderStyle : 'none';
         const borderLeft = !sameLeft ? borderStyle : 'none';
 
         const decoration = vscode.window.createTextEditorDecorationType({
-            backgroundColor: rgbaColor,
+            backgroundColor: backgroundColor,
             borderRadius: borderRadius,
             borderTop: borderTop,
             borderRight: borderRight,

@@ -53,7 +53,7 @@ EOF
 
 # Zip files
 cd vsix_temp
-zip -r ../grid-area-highlighter-$VERSION.vsix *
+zip -r ../dist/grid-area-highlighter-$VERSION.vsix *
 cd ..
 
 # Cleanup
